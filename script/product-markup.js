@@ -1,14 +1,15 @@
 import { products, currency } from './products.js';
+import { publicPath } from './paths.js';
 
 /** Shared by static page generation and client-side filtering. */
-export function productMarkup(filter = 'All', headingLevel = 3) {
+export function productMarkup(filter = 'All', headingLevel = 3, basePath = '') {
   const heading = headingLevel === 2 ? 'h2' : 'h3';
   return products
     .filter(product => filter === 'All' || product.category === filter)
     .map(product => `
       <article class="product">
         <div class="product-image">
-          <img src="/assets/images/${product.image}" alt="${product.name}" width="640" height="480" loading="lazy">
+          <img src="${publicPath('/assets/images/' + product.image, basePath)}" alt="${product.name}" width="640" height="480" loading="lazy">
           <span class="tag">${product.category}</span>
         </div>
         <div class="product-content">

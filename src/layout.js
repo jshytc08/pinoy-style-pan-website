@@ -1,13 +1,15 @@
 import { readFile } from 'node:fs/promises';
 import { pages } from './routes.js';
 import { productMarkup } from '../script/product-markup.js';
+import { normalizeBasePath, publicPath } from '../script/paths.js';
 
-function layout(page, content) {
+function layout(page, content, basePath = '') {
+  basePath = normalizeBasePath(basePath);
   const navigation = pages.filter(item => item.id !== 'bag').map(item =>
     `<li><a href="${item.path}"${item.id === page.id ? ' aria-current="page"' : ''}>${item.label}</a></li>`).join('\n          ');
 
   return `<!doctype html>
-<html lang="en-PH" class="no-js">
+<html lang="en-PH" class="no-js" data-base-path="${basePath}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -60,15 +62,15 @@ ${page.id !== 'home' ? `      <div class="wrap breadcrumb"><a href="/">Home</a><
     <div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
   </body>
 </html>
-`;
+`.replace(/\b(href|src)="(\/(?!\/)[^"]*)"/g, (_, attribute, path) => `${attribute}="${publicPath(path, basePath)}"`);
 }
 
-export async function renderPage(page) {
+export async function renderPage(page, { basePath = '' } = {}) {
   const content = await readFile(new URL(`./pages/${page.file}`, import.meta.url), 'utf8');
-  return layout(page, content.replace('{{products}}', productMarkup('All', page.id === 'menu' ? 2 : 3)));
+  return layout(page, content.replace('{{products}}', productMarkup('All', page.id === 'menu' ? 2 : 3)), basePath);
 }
 
-export function renderNotFound() {
+export function renderNotFound({ basePath = '' } = {}) {
   return layout({ id: 'not-found', title: 'Page not found', description: 'Find your way back to Pinoy Style Pan.' }, `
-    <section class="wrap empty-page"><p class="eyebrow">404 · Page not found</p><h1>A little off the menu.</h1><p class="lead">We couldn’t find that page. Let’s get you back to something delicious.</p><a class="button" href="/menu/">Explore the menu</a></section>`);
+    <section class="wrap empty-page"><p class="eyebrow">404 · Page not found</p><h1>A little off the menu.</h1><p class="lead">We couldn’t find that page. Let’s get you back to something delicious.</p><a class="button" href="/menu/">Explore the menu</a></section>`, basePath);
 }

@@ -5,7 +5,7 @@
 - Payment and order submission require an explicitly configured backend/provider. Keep the interface honest about the current catalog-only behavior.
 - Business facts are unverified. Read `docs/launch.md` when changing contact, location, fulfillment, or payment content.
 - Page content lives in `src/pages/`; shared navigation, metadata, and footer live in `src/layout.js`. Root HTML files are generated compatibility snapshots: edit the source and run `npm run build` to refresh them.
-- `src/routes.js` owns canonical paths and legacy aliases. Keep root-relative public links, directory-based clean routes, and the six existing HTML aliases working in both development and static output.
+- `src/routes.js` owns canonical paths and legacy aliases. Resolve public URLs through the deployment base path using `script/paths.js`; preserve domain-root hosting, GitHub Pages project-folder hosting, directory-based clean routes, and all six HTML aliases. Functional checks must include the project-hosting regression test.
 - Shared styling belongs in `styles/site.css`. Reuse its typography and spacing tokens. Image and font assets use lowercase, hyphenated names under `assets/`; retain font licenses.
 - Run `npm test` and `npm run build` after functional edits. For UI changes, check mobile/desktop layout and keyboard interactions using the README manual checklist; report any verification limits.
 - `/graphify`: read the installed graphify skill before handling the invocation.

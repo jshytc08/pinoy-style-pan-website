@@ -1,6 +1,8 @@
 import { products, currency } from './products.js';
 import { CART_KEY, loadCart, cartTotal, setQuantity } from './cart.js';
 import { productMarkup } from './product-markup.js';
+import { publicPath } from './paths.js';
+const basePath = document.documentElement.dataset.basePath || '';
 document.documentElement.classList.replace('no-js', 'js');
 let storage;
 try { storage = window.localStorage; } catch { /* Cart remains usable in memory. */ }
@@ -26,7 +28,7 @@ function update() {
   for (const p of products.filter(p => cart[p.id])) {
     const row = document.createElement('article');
     row.className = 'bag-row';
-    row.innerHTML = `<img src="/assets/images/${p.image}" alt="${p.name}" width="100" height="100"><div class="bag-detail"><h2>${p.name}</h2><p>${currency(p.price)} each</p><div class="quantity"><button data-change="-1" data-id="${p.id}" aria-label="Decrease ${p.name} quantity">−</button><span aria-label="Quantity">${cart[p.id]}</span><button data-change="1" data-id="${p.id}" aria-label="Increase ${p.name} quantity" ${cart[p.id] >= 99 ? 'disabled' : ''}>+</button><button class="remove" data-remove="${p.id}">Remove<span class="sr-only"> ${p.name}</span></button></div></div><strong>${currency(p.price * cart[p.id])}</strong>`;
+    row.innerHTML = `<img src="${publicPath("/assets/images/" + p.image, basePath)}" alt="${p.name}" width="100" height="100"><div class="bag-detail"><h2>${p.name}</h2><p>${currency(p.price)} each</p><div class="quantity"><button data-change="-1" data-id="${p.id}" aria-label="Decrease ${p.name} quantity">−</button><span aria-label="Quantity">${cart[p.id]}</span><button data-change="1" data-id="${p.id}" aria-label="Increase ${p.name} quantity" ${cart[p.id] >= 99 ? 'disabled' : ''}>+</button><button class="remove" data-remove="${p.id}">Remove<span class="sr-only"> ${p.name}</span></button></div></div><strong>${currency(p.price * cart[p.id])}</strong>`;
     bag.append(row);
   }
   const empty = !Object.keys(cart).length;
@@ -44,7 +46,7 @@ function update() {
 function renderProducts(filter = 'All') {
   const grid = document.querySelector('#products');
   if (!grid) return;
-  grid.innerHTML = productMarkup(filter, document.body.classList.contains('page-menu') ? 2 : 3);
+  grid.innerHTML = productMarkup(filter, document.body.classList.contains('page-menu') ? 2 : 3, basePath);
   const count = document.querySelector('#product-count');
   if (count) count.textContent = `${products.filter(p => filter === 'All' || p.category === filter).length} flavors`;
   announce(`${filter === 'All' ? 'All' : filter} pies shown.`);
