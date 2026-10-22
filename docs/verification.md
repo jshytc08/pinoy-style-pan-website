@@ -32,3 +32,11 @@ These are focused local checks in the in-app browser, not broad device coverage 
 ## Mobile navigation correction
 
 Replaced the horizontal mobile link row with a hamburger/close toggle and a vertical dropdown panel shared by all pages. Verified at 390px phone, 768px tablet, and 1440px desktop widths: full-width links, current-page highlighting, Tab entry, Escape with focus return, outside-click dismissal, navigation to another page, and resetting state when crossing the desktop breakpoint. Desktop links remain inline. The six automated checks and static build pass.
+
+## GitHub Pages project-path regression
+
+The live site was publishing the repository root while its HTML requested domain-root assets. The stylesheet at `/styles/site.css` returned 404; `/pinoy-style-pan-website/styles/site.css` returned 200. Generated clean routes such as `/pinoy-style-pan-website/menu/` were missing because only `dist/` contains their directory pages.
+
+Added a regression test before the fix and observed its failure on the escaped stylesheet path. After adding configurable base paths, the test passes against a built site mounted at `/pinoy-style-pan-website/`, checking every page’s public references, legacy redirects, stylesheet-relative fonts, and filtered product markup. All seven tests pass, and the ordinary root build still succeeds.
+
+Browser verification of the prefixed static build confirmed loaded fonts, filtered product photos, navigation links, and a cart image after adding a product. The GitHub Actions workflow publishes the complete `dist/` artifact using the actual Pages metadata; source-branch publishing is no longer the intended deployment method.

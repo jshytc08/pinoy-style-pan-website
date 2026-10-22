@@ -15,7 +15,24 @@ npm run preview
 
 Open http://127.0.0.1:4187. Run development and build preview one at a time; they share the same port. Development watches JavaScript source changes; refresh the browser after HTML/CSS edits. Serve through HTTP, rather than opening files directly.
 
-Deploy the contents of `dist/` at the root of an HTTPS static host. The build produces directory index pages for clean URLs and full HTML aliases for old bookmarks. Public asset links are root-relative, so nested pages can load them reliably. A deployment under a subdirectory needs an explicit base-path adaptation.
+Deploy the contents of `dist/` on an HTTPS static host. The build produces directory index pages for clean URLs and full HTML aliases for old bookmarks. Public URLs include the configured `BASE_PATH`; its default is empty for hosting at the domain root. CSS font URLs are stylesheet-relative, and client-rendered images use the same base path as the initial HTML.
+
+To verify the GitHub Pages project deployment locally in PowerShell:
+
+```powershell
+$env:BASE_PATH = '/pinoy-style-pan-website'
+npm run build
+Remove-Item Env:BASE_PATH
+npm run preview
+```
+
+Open the printed project URL, including `/pinoy-style-pan-website/`. Build preview reads the base path from `dist/.site-config.json`. A project build keeps the root compatibility snapshots unchanged; the deployed HTML aliases inside `dist/` include the production prefix. Run an ordinary build to return `dist/` to domain-root hosting.
+
+## GitHub Pages deployment
+
+`.github/workflows/pages.yml` tests and builds the app on pushes to `main`, reads the actual Pages base path through `actions/configure-pages`, and deploys only `dist/`. The repository’s Pages publishing source must be **GitHub Actions**, rather than publishing the source branch root. This is necessary because clean-route directories are generated in `dist/`.
+
+Action versions are pinned to commit SHAs. Deployment uses the `github-pages` environment and job-scoped Pages/OIDC permissions; no repository token or secret is embedded in the application. Keep these settings and the project-hosting regression test when changing deployment.
 
 | Canonical URL | Existing bookmark |
 | --- | --- |

@@ -27,4 +27,6 @@ Connect a verified destination/service before introducing forms. Include server 
 
 ## Hosting
 
-Publish `dist/` on an HTTPS static host. Configure the production domain and absolute social images/canonical URLs once the real domain is known. No domain-dependent sitemap is fabricated in the repository. Add host-level caching and security headers supported by the selected platform, then verify deep links and assets in the deployed environment.
+Publish `dist/` on an HTTPS static host. For GitHub Pages, use the checked-in Actions workflow and the GitHub Actions publishing source. It derives `BASE_PATH` from Pages metadata, preserving `/pinoy-style-pan-website/` project hosting and domain-root hosting. Publishing the repository root skips generated clean-route directories and is not supported.
+
+Configure absolute social images/canonical URLs once the real domain is known. No domain-dependent sitemap is fabricated in the repository. Add host-level caching and security headers supported by the selected platform, then verify deep links, legacy HTML bookmarks, fonts, images, filters, and bag images at the deployed project URL.
