@@ -1,193 +1,146 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html lang="en-PH" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Golden pocket pies. Familiar Filipino flavors.">
+    <meta name="theme-color" content="#253e32">
+    <meta property="og:title" content="Home | Pinoy Style Pan">
+    <meta property="og:description" content="Golden pocket pies. Familiar Filipino flavors.">
+    <meta property="og:type" content="website">
     <title>Home | Pinoy Style Pan</title>
-    <link rel="stylesheet" href="styles/home.css">
-    <link rel="icon" href="images/Product Sticker_TUY.png">
-    <script src="https://kit.fontawesome.com/5aff1cbd0f.js" crossorigin="anonymous"></script>
-</head>
-<body>
-    <header class="header">
-        <div class="header-container">
-            <div class="header-logo">
-                <img src="images/Product Sticker_TUY.png" alt="Pocket Pie Logo">
-            </div>
-
-            <div class="header-navigation">
-                <nav>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="menu.html">Menu</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="locations.html">Locations</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </nav>
-            </div>
-
-            <div class="header-cta">
-                <a href="add-to-cart.html" class="button">Order Online</a>
-            </div>
-        </div>
+    <link rel="icon" href="/assets/images/brand-logo.png">
+    <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles/site.css">
+    <script type="module" src="/script/app.js"></script>
+  </head>
+  <body class="page-home">
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="announcement">Filipino flavors. Pocket-sized happiness.</div>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Pinoy Style Pan home">
+          <img src="/assets/images/brand-logo.png" alt="" width="52" height="52">
+          <span><strong>Pinoy Style Pan</strong><small>POCKET PIES &amp; GOOD TIMES</small></span>
+        </a>
+        <button id="nav-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
+        <nav id="navigation" aria-label="Main navigation"><ul>
+          <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="/menu/">Menu</a></li>
+          <li><a href="/about/">Our story</a></li>
+          <li><a href="/locations/">Locations</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul></nav>
+        <a class="bag-link" href="/bag/">Bag <span data-count>0</span></a>
+      </div>
     </header>
+    <main id="main" tabindex="-1">
 
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Welcome to Pinoy Style Pan</h1>
-            <p>Where Flavor Meets Fun!</p>
-
-            <button id="btn-exp" class="btn-explore">Explore Now</button>
-            <div id="explore-modal" class="image-modal">
-                <div class="explore-content">
-                    <span class="explore-close">&times;</span>
-
-                    <div class="explore-slideshow">
-                        <div class="mySlides fade">
-                            <div class="numbertext">1 / 3</div>
-                            <img src="images/Custard.jpg" style="width:100%">
-                            <div class="text">Custard Pie</div>
-                        </div>
-                        
-                        <div class="mySlides fade">
-                            <div class="numbertext">2 / 3</div>
-                            <img src="images/Creamy-Spinach.jpg" style="width:100%">
-                            <div class="text">Creamy Spinach Pie</div>
-                        </div>
-                        
-                        <div class="mySlides fade">
-                            <div class="numbertext">3 / 3</div>
-                            <img src="images/chowfan.jpg" style="width:100%">
-                            <div class="text">Chowfan Pie</div>
-                        </div>
-                        
-                        <a class="prev" onclick="plusSlides(-1)">❮</a>
-                        <a class="next" onclick="plusSlides(1)">❯</a>
-                    </div>
-
-                    <div style="text-align:center">
-                        <span class="dot" onclick="currentSlide(1)"></span> 
-                        <span class="dot" onclick="currentSlide(2)"></span> 
-                        <span class="dot" onclick="currentSlide(3)"></span> 
-                    </div>
-
-                    <script>
-                        let slideIndex = 1;
-                        showSlides(slideIndex);
-
-                        function plusSlides(n) {
-                            showSlides(slideIndex += n);
-                        }
-
-                        function currentSlide(n) {
-                            showSlides(slideIndex = n);
-                        }
-
-                        function showSlides(n) {
-                            let i;
-                            let slides = document.getElementsByClassName("mySlides");
-                            let dots = document.getElementsByClassName("dot");
-                            if (n > slides.length) {slideIndex = 1}
-                            if (n < 1) {slideIndex = slides.length}
-                            for (i = 0; i < slides.length; i++) {
-                                slides[i].style.display = "none";  
-                            }
-                            for (i = 0; i < dots.length; i++) {
-                                dots[i].className = dots[i].className.replace(" active", "");
-                            }
-                            slides[slideIndex-1].style.display = "block";  
-                            dots[slideIndex-1].className += " active";
-                        }
-                    </script>
-                </div>
-            </div>
-
-            <script>
-                let imageModal= document.getElementById("explore-modal");
-                let btnExplore = document.getElementById("btn-exp");
-                let closeExplore = document.getElementsByClassName("explore-close")[0];
-
-                btnExplore.onclick = function() {
-                    imageModal.style.display = "block";
-                }
-
-                closeExplore.onclick = function() {
-                    imageModal.style.display = "none";
-                }
-
-                window.onclick = function(event) {
-                    if(event.target == imageModal) {
-                        imageModal.style.display = "none";
-                    }
-                }
-            </script>
+      <section class="hero wrap">
+<div>
+<p class="eyebrow">Filipino flavors. Pocket-sized joy.</p>
+<h1>A little pastry.<br>A lot of <em>sarap.</em>
+</h1>
+<p class="lead">Golden, flaky, and filled with your favorites. Meet the pocket pies that make snack time something to look forward to.</p>
+<div class="actions">
+<a class="button" href="/menu/">Explore the menu <span aria-hidden="true">↗</span>
+</a>
+<a href="/about/">Our little story</a>
+</div>
+<p class="hero-note">Sweet or savory · Three signature flavors · From ₱25</p>
+</div>
+<div class="hero-art">
+<img src="/assets/images/custard-pie.jpg" alt="A golden custard pocket pie with a creamy filling" width="600" height="500" fetchpriority="high">
+<span class="hero-stamp">Small pie.<br>Big flavor.</span>
+</div>
+</section>
+<div class="ribbon">
+<div class="wrap">
+<span>A taste of home</span>
+<span aria-hidden="true">✦</span>
+<span>Made for your merienda</span>
+<span aria-hidden="true">✦</span>
+<span>Sweet &amp; savory favorites</span>
+</div>
+</div>
+<section class="wrap section">
+<div class="section-heading">
+<div>
+<p class="eyebrow">Find your favorite</p>
+<h2>Three pies. Endless cravings.</h2>
+</div>
+<p>Something sweet, something savory, and a little something unexpected.</p>
+</div>
+<div id="products" class="grid">
+      <article class="product">
+        <div class="product-image">
+          <img src="/assets/images/custard-pie.jpg" alt="Custard Pie" width="640" height="480" loading="lazy">
+          <span class="tag">Sweet</span>
         </div>
-
-        <div class="pie-img">
-            <img src="images/pie-img.png" alt="Pocket Pie">
+        <div class="product-content">
+          <div class="product-title">
+            <h3>Custard Pie</h3>
+            <span class="product-price">₱25.00<small>per pie</small></span>
+          </div>
+          <p>Smooth vanilla custard tucked inside a golden, flaky pastry. A little sweetness for your day.</p>
+          <button class="button secondary" data-add="custard" aria-label="Add Custard Pie to bag">Add to bag <span aria-hidden="true">+</span></button>
         </div>
-    </section>
+      </article>
 
-    <section class="featured-items">
-        <div class="featured-items-container">
-            <div class="featured-items-title">
-                <h2>Featured Items</h2>
-            </div>
-
-            <div class="items-container">
-                <div class="item">
-                    <img src="images/Custard.jpg" alt="Pie 1">
-                    <h3 class="item-name">Custard Pie</h3>
-                    <p class="item-description">Delectable dessert consisting of a flaky pastry crust filled with creamy, smooth custard made from eggs, milk, sugar, and vanilla.</p>
-                    <a href="add-to-cart.html" class="item-btn">Order Now</a>
-                </div>
-                <div class="item">
-                    <img src="images/Creamy-Spinach.jpg" alt="Pie 2">
-                    <h3 class="item-name">Creamy Spinach Pie</h3>
-                    <p class="item-description">Savory delight featuring a buttery crust filled with a luscious mixture of spinach, cheese, cream, and herbs.</p>
-                    <a href="add-to-cart.html" class="item-btn">Order Now</a>
-                </div>
-                <div class="item">
-                    <img src="images/chowfan.jpg" alt="Pie 3">
-                    <h3 class="item-name">Chowfan Pie</h3>
-                    <p class="item-description">Enjoy the perfect blend of tender meats and rice in our Pocket Pie, wrapped in a flaky pastry for a delicious on-the-go treat.</p>
-                    <a href="add-to-cart.html" class="item-btn">Order Now</a>
-                </div>
-            </div>
+      <article class="product">
+        <div class="product-image">
+          <img src="/assets/images/creamy-spinach-pie.jpg" alt="Creamy Spinach Pie" width="640" height="480" loading="lazy">
+          <span class="tag">Savory</span>
         </div>
-    </section>
-
-    <section class="newsletter">
-        <div class="newsletter-container">
-            <h2>Subscribe to Our Newsletter</h2>
-            <p>Stay updated with our latest offers, promotions, and news!</p>
-            <form class="newsletter-form">
-                <input type="email" placeholder="Enter your email address" required>
-                <button type="submit" onclick="clickSubscribe()">Subscribe</button>
-            </form>
+        <div class="product-content">
+          <div class="product-title">
+            <h3>Creamy Spinach Pie</h3>
+            <span class="product-price">₱30.00<small>per pie</small></span>
+          </div>
+          <p>Spinach, cheese, and herbs in a buttery crust. Creamy comfort in every bite.</p>
+          <button class="button secondary" data-add="spinach" aria-label="Add Creamy Spinach Pie to bag">Add to bag <span aria-hidden="true">+</span></button>
         </div>
-        <script>
-            function clickSubscribe(){
-                window.alert("Thank you for subscribing.");
-            }
-        </script>
-    </section>
+      </article>
 
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="social-links">
-                <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
-                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
-                <a href="#" class="social-link"><i class="fab fa-pinterest"></i></a>
-            </div>
-            <div class="copyright">
-                &copy; 2023 Pinoy Style Pan. All rights reserved.
-            </div>
-            <div class="legal-links">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Service</a>
-            </div>
+      <article class="product">
+        <div class="product-image">
+          <img src="/assets/images/chowfan-pie.jpg" alt="Chowfan Pie" width="640" height="480" loading="lazy">
+          <span class="tag">Savory</span>
         </div>
+        <div class="product-content">
+          <div class="product-title">
+            <h3>Chowfan Pie</h3>
+            <span class="product-price">₱45.00<small>per pie</small></span>
+          </div>
+          <p>Flavorful rice and savory meat wrapped in flaky pastry. Your familiar favorite, with a twist.</p>
+          <button class="button secondary" data-add="chowfan" aria-label="Add Chowfan Pie to bag">Add to bag <span aria-hidden="true">+</span></button>
+        </div>
+      </article></div>
+</section>
+<section class="wrap story-panel">
+<div>
+<p class="eyebrow">Our story</p>
+<h2>Filipino comfort,<br>one pocket at a time.</h2>
+</div>
+<div>
+<p>Pinoy Style Pan brings familiar flavors into a flaky, portable pastry. From creamy custard to savory chowfan, there’s a pocket pie for your kind of break.</p>
+<a href="/about/">Get to know Pinoy Style Pan ↗</a>
+</div>
+</section>
+
+      <noscript><div class="wrap notice">You can browse the full menu without JavaScript. Enable JavaScript to filter flavors and use the planning bag. <a href="/contact/">Contact the bakery</a> for availability.</div></noscript>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-brand"><p class="eyebrow">Pinoy Style Pan</p><h2>Small pie.<br>Big flavor.</h2><p>Filipino-inspired pocket pies for your everyday merienda moment.</p></div>
+          <nav class="footer-links" aria-label="Explore"><p class="footer-label">Explore</p><a href="/menu/">The menu</a><a href="/about/">Our story</a><a href="/bag/">Your bag</a></nav>
+          <nav class="footer-links" aria-label="Visit and contact"><p class="footer-label">Say hello</p><a href="/locations/">Location listings</a><a href="/contact/">Contact &amp; questions</a><p class="footer-note">A little taste of home,<br>wherever your day takes you.</p></nav>
+        </div>
+        <div class="footer-bottom"><p>© <span data-year>2026</span> Pinoy Style Pan.</p><p>Catalog &amp; planning bag · No online payments</p></div>
+      </div>
     </footer>
-</body>
+    <div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
 </html>

@@ -1,0 +1,13 @@
+{
+  "name": "pinoy-style-pan",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch tools/serve.js",
+    "preview": "node tools/serve.js dist",
+    "test": "node --test",
+    "build": "node tools/build.js"
+  },
+  "engines": { "node": ">=22" }
+}

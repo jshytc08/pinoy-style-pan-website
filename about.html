@@ -1,49 +1,71 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us | Pinoy Style Pan</title>
-    <link rel="stylesheet" href="styles/about.css">
-    <link rel="icon" href="images/Product Sticker_TUY.png">
-    <script src="https://kit.fontawesome.com/5aff1cbd0f.js" crossorigin="anonymous"></script>
-</head>
-<body>
-    <header class="header">
-        <div class="header-container">
-            <div class="header-logo">
-                <img src="images/Product Sticker_TUY.png" alt="Pocket Pie Logo">
-            </div>
-
-            <div class="header-navigation">
-                <nav>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="menu.html">Menu</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="locations.html">Locations</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </nav>
-            </div>
-
-            <div class="header-cta">
-                <a href="add-to-cart.html" class="button">Order Online</a>
-            </div>
-        </div>
+<!doctype html>
+<html lang="en-PH" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Get to know Pinoy Style Pan and its Filipino-inspired pocket pies.">
+    <meta name="theme-color" content="#253e32">
+    <meta property="og:title" content="Our story | Pinoy Style Pan">
+    <meta property="og:description" content="Get to know Pinoy Style Pan and its Filipino-inspired pocket pies.">
+    <meta property="og:type" content="website">
+    <title>Our story | Pinoy Style Pan</title>
+    <link rel="icon" href="/assets/images/brand-logo.png">
+    <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles/site.css">
+    <script type="module" src="/script/app.js"></script>
+  </head>
+  <body class="page-about">
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="announcement">Filipino flavors. Pocket-sized happiness.</div>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Pinoy Style Pan home">
+          <img src="/assets/images/brand-logo.png" alt="" width="52" height="52">
+          <span><strong>Pinoy Style Pan</strong><small>POCKET PIES &amp; GOOD TIMES</small></span>
+        </a>
+        <button id="nav-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
+        <nav id="navigation" aria-label="Main navigation"><ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/menu/">Menu</a></li>
+          <li><a href="/about/" aria-current="page">Our story</a></li>
+          <li><a href="/locations/">Locations</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul></nav>
+        <a class="bag-link" href="/bag/">Bag <span data-count>0</span></a>
+      </div>
     </header>
+    <main id="main" tabindex="-1">
+      <div class="wrap breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Our story</span></div>
+      <section class="wrap">
+<div class="page-intro">
+<p class="eyebrow">Hello, we’re Pinoy Style Pan</p>
+<h1>A familiar flavor.<br>A fresh little twist.</h1>
+</div>
+<div class="two-column story-content">
+<div class="prose">
+<h2>Made for the merienda moment.</h2>
+<p class="lead">A pause in your day. A snack shared with someone. A little taste of comfort.</p>
+<p>Pinoy Style Pan started in 2023 with an idea: bring the flavors we love into a pocket-sized pie. Our menu pairs flaky pastry with sweet custard, creamy spinach, and savory chowfan fillings.</p>
+<p>Whether you lean sweet or savory, explore the collection and find a flavor that feels like you.</p>
+<a class="button" href="/menu/">Meet the pies ↗</a>
+</div>
+<img class="feature-image" src="/assets/images/team.png" alt="The Pinoy Style Pan team" width="700" height="600" loading="lazy">
+</div>
+</section>
 
-    <section class="about-us">
-        <div class="about-us-container">
-            <div class="about-us-image">
-                <img src="images/team.png" alt="Pinoy Style Pan Team">
-            </div>
-
-            <div class="about-us-content">
-                <h2>About Us</h2><br>
-                <p>Welcome to Pinoy Style Pan, where we believe in creating mouthwatering experiences that delight our customers. Founded in 2023, our passion for crafting the perfect pocket size pie has driven us to become a beloved destination for pie lovers everywhere.</p><br>
-                <p>At Pinoy Style Pan, we use only the finest ingredients, sourced locally whenever possible, to ensure every bite is packed with flavor. Our commitment to quality extends beyond our food – it's reflected in our warm and welcoming atmosphere and our dedication to exceptional customer service.</p><br>
-                <p>Join us on a journey of taste and satisfaction as we continue to serve up delicious pie, one satisfied customer at a time.</p>
-            </div>
+      <noscript><div class="wrap notice">You can browse the full menu without JavaScript. Enable JavaScript to filter flavors and use the planning bag. <a href="/contact/">Contact the bakery</a> for availability.</div></noscript>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-brand"><p class="eyebrow">Pinoy Style Pan</p><h2>Small pie.<br>Big flavor.</h2><p>Filipino-inspired pocket pies for your everyday merienda moment.</p></div>
+          <nav class="footer-links" aria-label="Explore"><p class="footer-label">Explore</p><a href="/menu/">The menu</a><a href="/about/">Our story</a><a href="/bag/">Your bag</a></nav>
+          <nav class="footer-links" aria-label="Visit and contact"><p class="footer-label">Say hello</p><a href="/locations/">Location listings</a><a href="/contact/">Contact &amp; questions</a><p class="footer-note">A little taste of home,<br>wherever your day takes you.</p></nav>
         </div>
-    </section>
-</body>
+        <div class="footer-bottom"><p>© <span data-year>2026</span> Pinoy Style Pan.</p><p>Catalog &amp; planning bag · No online payments</p></div>
+      </div>
+    </footer>
+    <div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
 </html>

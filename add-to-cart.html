@@ -1,110 +1,89 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cart | Pinoy Style Pan</title>
-  <link rel="stylesheet" href="styles/add-to-cart.css">
-  <link rel="icon" href="images/Product Sticker_TUY.png">
-  <script src="https://kit.fontawesome.com/5aff1cbd0f.js" crossorigin="anonymous"></script>
-</head>
-<body>
-  <div class="back-cta">
-    <button><a href="menu.html"><i class="fa-solid fa-backward"></i></a></button>
-  </div>
-
-  <div class="box-border">
-    <div class="header">
-      <img src="images/Product Sticker_TUY.png" alt="Pocket Pie Logo">
-      <p class="title">Add To Cart</p>
-      <div class="cart"><i class="fa-solid fa-cart-shopping"></i><p id="count">0</p></div>
-    </div>
-  
-    <div class="container">
-      <div id="root"></div>
-      <div class="sidebar">
-        <div class="head"><p>My Cart</p></div>
-        <div id="cartItem">Your cart is empty</div>
-        <div class="foot">
-          <h3>Total</h3>
-          <h2 id="total">Php 0.00</h2>
-        </div>
-        <button class="order" onclick="document.getElementById('payment').style.display='block'">Proceed to checkout</button>
+<!doctype html>
+<html lang="en-PH" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Plan your pocket pie selection and download a bag summary.">
+    <meta name="theme-color" content="#253e32">
+    <meta property="og:title" content="Your bag | Pinoy Style Pan">
+    <meta property="og:description" content="Plan your pocket pie selection and download a bag summary.">
+    <meta property="og:type" content="website">
+    <title>Your bag | Pinoy Style Pan</title>
+    <link rel="icon" href="/assets/images/brand-logo.png">
+    <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles/site.css">
+    <script type="module" src="/script/app.js"></script>
+  </head>
+  <body class="page-bag">
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="announcement">Filipino flavors. Pocket-sized happiness.</div>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Pinoy Style Pan home">
+          <img src="/assets/images/brand-logo.png" alt="" width="52" height="52">
+          <span><strong>Pinoy Style Pan</strong><small>POCKET PIES &amp; GOOD TIMES</small></span>
+        </a>
+        <button id="nav-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
+        <nav id="navigation" aria-label="Main navigation"><ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/menu/">Menu</a></li>
+          <li><a href="/about/">Our story</a></li>
+          <li><a href="/locations/">Locations</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul></nav>
+        <a class="bag-link" href="/bag/" aria-current="page">Bag <span data-count>0</span></a>
       </div>
-    </div>
-  </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="wrap breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Your bag</span></div>
+      <section class="wrap">
+<div class="page-intro">
+<p class="eyebrow">A little something for later</p>
+<h1>Your pocket pie bag.</h1>
+<p class="lead">Keep your favorites together. Your bag stays saved in this browser when storage is available.</p>
+</div>
+<div class="two-column bag-content">
+<div>
+<div id="bag-items">
+</div>
+<div id="empty-bag" class="empty">
+<h2>A little empty, for now.</h2>
+<p>Your next favorite pie is waiting on the menu.</p>
+<a class="button" href="/menu/">Find your flavor ↗</a>
+</div>
+<p class="back-link">
+<a href="/menu/">← Back to the menu</a>
+</p>
+</div>
+<aside class="panel summary">
+<h2>Your summary</h2>
+<div class="total-row">
+<span>Estimated total</span>
+<strong id="total">₱0.00</strong>
+</div>
+<p>Planning only. No order is placed or payment collected. Confirm prices, availability, and fulfillment with the bakery.</p>
+<button class="button" id="download-summary" disabled>Download summary ↓</button>
+<button class="button secondary" id="clear-bag" disabled>Clear bag</button>
+<p class="summary-contact">
+<a href="/contact/">Contact the bakery ↗</a>
+</p>
+</aside>
+</div>
+</section>
 
-  <div id="payment" class="checkout">
-    <span onclick="document.getElementById('payment').style.display='none'" class="close" title="Close Modal">&times;</span>
-
-    <div class="row">
-      <div class="col-75">
-        <div class="container">
-          <form>
-    
-            <div class="row">
-              <div class="col-50">
-                <h3>Billing Address</h3>
-                <label for="fname"><i class="fa fa-user"></i> Full Name</label>
-                <input type="text" id="fname" name="firstname" placeholder="Rechelle Ann B. Jamen">
-                <label for="email"><i class="fa fa-envelope"></i> Email</label>
-                <input type="text" id="email" name="email" placeholder="rechelle@example.com">
-                <label for="adr"><i class="fa fa-address-card-o"></i> Address</label>
-                <input type="text" id="adr" name="address" placeholder="542 W. 15th Street">
-                <label for="city"><i class="fa fa-institution"></i> City</label>
-                <input type="text" id="city" name="city" placeholder="Cavite">
-    
-                <div class="row">
-                  <div class="col-50">
-                    <label for="state">State</label>
-                    <input type="text" id="state" name="state" placeholder="PH">
-                  </div>
-                  <div class="col-50">
-                    <label for="zip">Zip</label>
-                    <input type="text" id="zip" name="zip" placeholder="4103">
-                  </div>
-                </div>
-              </div>
-    
-              <div class="col-50">
-                <h3>Payment</h3>
-                <label for="fname">Accepted Cards</label>
-                <div class="icon-container">
-                  <i class="fa fa-cc-visa" style="color:navy;"></i>
-                  <i class="fa fa-cc-amex" style="color:blue;"></i>
-                  <i class="fa fa-cc-mastercard" style="color:red;"></i>
-                  <i class="fa fa-cc-discover" style="color:orange;"></i>
-                </div>
-                <label for="cname">Name on Card</label>
-                <input type="text" id="cname" name="cardname" placeholder="Rechelle Ann Balong Jamen">
-                <label for="ccnum">Credit card number</label>
-                <input type="text" id="ccnum" name="cardnumber" placeholder="1111-2222-3333-4444">
-                <label for="expmonth">Exp Month</label>
-                <input type="text" id="expmonth" name="expmonth" placeholder="August">
-    
-                <div class="row">
-                  <div class="col-50">
-                    <label for="expyear">Exp Year</label>
-                    <input type="text" id="expyear" name="expyear" placeholder="2026">
-                  </div>
-                  <div class="col-50">
-                    <label for="cvv">CVV</label>
-                    <input type="text" id="cvv" name="cvv" placeholder="352">
-                  </div>
-                </div>
-              </div>
-    
-            </div>
-            <label>
-              <input type="checkbox" checked="checked" name="sameadr"> Shipping address same as billing
-            </label>
-            <input type="submit" value="Continue to checkout" class="btn">
-          </form>
+      <noscript><div class="wrap notice">You can browse the full menu without JavaScript. Enable JavaScript to filter flavors and use the planning bag. <a href="/contact/">Contact the bakery</a> for availability.</div></noscript>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-brand"><p class="eyebrow">Pinoy Style Pan</p><h2>Small pie.<br>Big flavor.</h2><p>Filipino-inspired pocket pies for your everyday merienda moment.</p></div>
+          <nav class="footer-links" aria-label="Explore"><p class="footer-label">Explore</p><a href="/menu/">The menu</a><a href="/about/">Our story</a><a href="/bag/">Your bag</a></nav>
+          <nav class="footer-links" aria-label="Visit and contact"><p class="footer-label">Say hello</p><a href="/locations/">Location listings</a><a href="/contact/">Contact &amp; questions</a><p class="footer-note">A little taste of home,<br>wherever your day takes you.</p></nav>
         </div>
+        <div class="footer-bottom"><p>© <span data-year>2026</span> Pinoy Style Pan.</p><p>Catalog &amp; planning bag · No online payments</p></div>
       </div>
-    </div>
-  </div>
-
-  <script src="script/add-to-cart.js"></script>
-</body>
+    </footer>
+    <div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
 </html>
