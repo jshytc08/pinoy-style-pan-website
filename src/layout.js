@@ -32,7 +32,10 @@ function layout(page, content) {
           <img src="/assets/images/brand-logo.png" alt="" width="52" height="52">
           <span><strong>Pinoy Style Pan</strong><small>POCKET PIES &amp; GOOD TIMES</small></span>
         </a>
-        <button id="nav-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
+        <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation">
+          <svg class="menu-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path class="icon-open" d="M4 6h16M4 12h16M4 18h16"/><path class="icon-close" d="m6 6 12 12M18 6 6 18"/></svg>
+          <span class="sr-only" data-menu-label>Open menu</span>
+        </button>
         <nav id="navigation" aria-label="Main navigation"><ul>
           ${navigation}
         </ul></nav>

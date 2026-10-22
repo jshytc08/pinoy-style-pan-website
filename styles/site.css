@@ -122,7 +122,7 @@
   .skip { position: absolute; top: -100px; left: 1rem; z-index: 10; padding: 0.75rem 1rem; background: var(--surface); }
   .skip:focus { top: 1rem; }
   .announcement { padding: 0.5rem 1rem; background: var(--ink); color: #f3f1e6; text-align: center; font-size: var(--text-xs); letter-spacing: 0.025em; }
-  .site-header { border-bottom: 1px solid var(--line); background: var(--paper); }
+  .site-header { position: relative; z-index: 10; border-bottom: 1px solid var(--line); background: var(--paper); }
   .header-inner { display: flex; align-items: center; gap: var(--space-8); min-height: 96px; }
   .brand { display: flex; align-items: center; gap: var(--space-3); margin-right: auto; text-decoration: none; flex-shrink: 0; }
   .brand img { width: 52px; height: 52px; object-fit: contain; border-radius: 50%; }
@@ -138,6 +138,9 @@
   .bag-link span { display: grid; place-items: center; min-width: 24px; min-height: 24px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
   .bag-link:hover span, .bag-link[aria-current] span { background: var(--paper); color: var(--ink); }
   #nav-toggle { display: none; }
+  .icon-close { display: none; }
+  #nav-toggle[aria-expanded=true] .icon-open { display: none; }
+  #nav-toggle[aria-expanded=true] .icon-close { display: block; }
   .breadcrumb { display: flex; gap: var(--space-3); align-items: center; padding-top: var(--space-8); color: var(--muted); font-size: var(--text-xs); }
   .breadcrumb a { text-decoration: none; }
   .breadcrumb a:hover { text-decoration: underline; }
@@ -256,12 +259,17 @@
   }
   @media (max-width: 900px) {
     .header-inner { flex-wrap: wrap; gap: var(--space-4); padding-block: var(--space-4); min-height: 84px; }
-    #nav-toggle { display: block; min-height: 44px; padding: 0.5rem 0.875rem; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink); font-size: var(--text-sm); }
-    #navigation { display: none; order: 4; width: 100%; border-top: 1px solid var(--line); padding-top: var(--space-3); }
+    #nav-toggle { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink); }
+    #nav-toggle:hover, #nav-toggle[aria-expanded=true] { background: var(--surface-warm); border-color: #a8b0a3; }
+    #navigation { display: none; position: absolute; top: 100%; left: 0; right: 0; order: 4; width: 100%; max-height: calc(100dvh - 140px); overflow-y: auto; padding: var(--space-4) var(--space-8) var(--space-6); border-block: 1px solid var(--line); background: var(--paper); box-shadow: 0 16px 24px #253e3212; }
     #navigation.open, .no-js #navigation { display: block; }
     .no-js #nav-toggle { display: none; }
-    #navigation ul { justify-content: space-between; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
-    #navigation a { padding-block: var(--space-3); }
+    #navigation ul { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-1); max-width: var(--content-width); margin-inline: auto; }
+    #navigation a { display: flex; align-items: center; min-height: 52px; padding: var(--space-3) var(--space-4); border-radius: 6px; font-size: var(--text-base); }
+    #navigation a::after { display: none; }
+    #navigation a:hover { background: var(--surface-warm); }
+    #navigation a[aria-current] { background: #e8ede5; color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--ink); }
+    .no-js #navigation { position: static; max-height: none; box-shadow: none; padding: var(--space-3) 0 0; border-bottom: 0; }
     .hero { gap: var(--space-8); }
     .hero-stamp { width: 96px; height: 96px; font-size: 1rem; right: -0.5rem; }
     .grid { gap: var(--space-4); }
@@ -277,6 +285,7 @@
   }
   @media (max-width: 700px) {
     .wrap { width: calc(100% - 2.5rem); }
+    #navigation { padding-inline: 1.25rem; }
     .section { padding-block: var(--space-12); }
     .hero, .two-column, .locations-grid, .story-panel, .page-menu .page-intro { grid-template-columns: 1fr; }
     .hero { padding-block: var(--space-12); gap: var(--space-12); }

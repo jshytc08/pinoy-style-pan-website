@@ -78,18 +78,40 @@ document.querySelector('#download-summary')?.addEventListener('click', () => {
   link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   announce('Summary downloaded. No order has been placed.');
 });
-document.querySelector('#nav-toggle')?.addEventListener('click', event => {
-  const open = event.currentTarget.getAttribute('aria-expanded') !== 'true';
-  event.currentTarget.setAttribute('aria-expanded', String(open));
-  document.querySelector('#navigation').classList.toggle('open', open);
-});
+const navToggle = document.querySelector('#nav-toggle');
+const navigation = document.querySelector('#navigation');
+const mobileNavigation = window.matchMedia('(max-width: 900px)');
 
+function setMenuOpen(open, restoreFocus = false) {
+  navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.querySelector('[data-menu-label]').textContent = open ? 'Close menu' : 'Open menu';
+  navigation.classList.toggle('open', open);
+  if (restoreFocus) navToggle.focus();
+}
+
+navToggle.addEventListener('click', () => {
+  setMenuOpen(navToggle.getAttribute('aria-expanded') !== 'true');
+});
+navigation.addEventListener('click', event => {
+  if (mobileNavigation.matches && event.target.closest('a')) setMenuOpen(false);
+});
+document.addEventListener('click', event => {
+  if (!navigation.contains(event.target) && !navToggle.contains(event.target)) setMenuOpen(false);
+});
+document.addEventListener('focusin', event => {
+  if (mobileNavigation.matches && !navigation.contains(event.target) && !navToggle.contains(event.target)) setMenuOpen(false);
+});
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && document.querySelector('#navigation').classList.contains('open')) {
-    document.querySelector('#navigation').classList.remove('open');
-    document.querySelector('#nav-toggle').setAttribute('aria-expanded', 'false');
-    document.querySelector('#nav-toggle').focus();
+  if (event.key === 'Escape' && navigation.classList.contains('open')) {
+    event.preventDefault();
+    setMenuOpen(false, true);
   }
+});
+mobileNavigation.addEventListener('change', () => {
+  const focusedLink = navigation.contains(document.activeElement);
+  const focusedToggle = document.activeElement === navToggle;
+  setMenuOpen(false, mobileNavigation.matches && focusedLink);
+  if (!mobileNavigation.matches && focusedToggle) navigation.querySelector('a').focus();
 });
 window.addEventListener('storage', event => { if (event.key === CART_KEY || event.key === null) { cart = loadCart(storage); update(); } });
 document.querySelector('[data-year]').textContent = new Date().getFullYear();
