@@ -19,3 +19,7 @@
 - Use the existing Git identity. If identity or hooks block a commit, report the blocker rather than changing identity or bypassing hooks.
 - Keep commits local. Pushing, publishing, amending history, and force-pushing require explicit user authorization.
 - Before reporting completion, inspect the final status and report the commit hashes, checks completed, and any remaining changes or blockers.
+
+## Project Context
+
+For project status, session history, related work, or "save progress", read the Project Context routing file at `C:/Users/DESKTOP/Documents/Personal Projects/Project Context/AGENTS.md` and follow its route for this workspace. Keep these workspace instructions in effect.
